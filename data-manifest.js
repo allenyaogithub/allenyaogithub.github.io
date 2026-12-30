@@ -1,0 +1,2 @@
+/* 詩詞酷資料清單：程式依此載入各資料檔，v 為內容指紋（快取版本） */
+window.__POETRY_MANIFEST__={"totalPoems":386,"totalPoets":85,"files":[{"name":"data-poets.js","v":"19f23fb0"},{"name":"data-xianqin-1.js","v":"5436a28b"},{"name":"data-lianghan-1.js","v":"2a0c3475"},{"name":"data-weijin-1.js","v":"7bc87559"},{"name":"data-nanbeichao-1.js","v":"05f3c7b7"},{"name":"data-tang-1.js","v":"b9a34485"},{"name":"data-tang-2.js","v":"7bd2184f"},{"name":"data-song-1.js","v":"8ab504cc"}]};

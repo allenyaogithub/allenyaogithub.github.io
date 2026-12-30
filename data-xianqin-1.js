@@ -1,0 +1,2 @@
+/* 詩詞酷資料檔：先秦詩詞（1 首） */
+window.__POETRY_CHUNKS__=window.__POETRY_CHUNKS__||[];window.__POETRY_CHUNKS__.push({"dynasty":"先秦","part":1,"poems":[{"dynasty":"先秦","gender":"unknown","genre":"四言古詩","id":1,"note":"《詩經·周南》首篇，此處節錄前兩章。","original":"關關[雎鳩|ㄐㄩ ㄐㄧㄡ]，在河之洲。\n[窈窕|ㄧㄠˇ ㄊㄧㄠˇ]淑女，君子好逑。\n參差[荇|ㄒㄧㄥˋ]菜，左右流之。\n[窈窕|ㄧㄠˇㄊㄧㄠˇ]淑女，[寤寐|ㄨˋㄇㄟˋ]求之。","poet":"佚名","poetStrokes":7,"title":"關雎","titleStrokes":19,"translation":"關關和鳴的雎鳩，棲息在河中的小洲。\n文靜美好的姑娘，是君子理想的配偶。\n長短不齊的荇菜，左右採摘它。\n文靜美好的姑娘，醒著睡著都在追求她。","translationSource":"ai","updatedAt":"2026-12-30T01:13:38.907Z"}]});
