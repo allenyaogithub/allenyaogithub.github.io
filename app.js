@@ -14675,18 +14675,18 @@ function G8({
     x = En(n === null ? null : `poem-row-${n}`, h.data);
   return v("div", {
     children: [v("section", {
-      className: "relative mt-6 overflow-hidden rounded-[calc(var(--radius)*1.5)] border border-[var(--ink-panel)] bg-[var(--ink-panel)] px-5 py-6 text-[var(--ink-panel-text)] shadow-[0_10px_30px_rgba(28,43,36,0.25)] sm:px-7",
+      className: "relative mt-6 overflow-hidden rounded-[calc(var(--radius)*1.5)] border border-[var(--ink-panel)] bg-[var(--ink-panel)] px-5 py-6 text-[var(--ink-panel-text)] shadow-[0_10px_30px_rgba(28,43,36,0.25)] sm:px-7 lg:flex lg:min-h-[13.5rem] lg:flex-col lg:justify-center",
       children: [mf && o("img", {
         src: mf,
         alt: "",
         "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-80"
+        className: "pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_46%] opacity-80"
       }), o("div", {
         "aria-hidden": "true",
         className: "pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--ink-panel)]/88 via-[var(--ink-panel)]/62 to-[var(--ink-panel)]/28"
       }), o("div", {
         "aria-hidden": "true",
-        className: "vertical-verse font-poem pointer-events-none absolute top-5 right-5 hidden text-sm font-bold whitespace-nowrap text-[var(--ink-panel-gold)] [letter-spacing:0.16em] [text-shadow:0_1px_10px_rgba(0,0,0,0.85),0_0_3px_rgba(0,0,0,0.6)] lg:block",
+        className: "vertical-verse font-poem pointer-events-none absolute top-1/2 right-5 hidden -translate-y-1/2 text-[13px] font-bold whitespace-nowrap text-[var(--ink-panel-gold)] [letter-spacing:0.18em] [text-shadow:0_1px_10px_rgba(0,0,0,0.85),0_0_3px_rgba(0,0,0,0.6)] lg:block",
         children: "海內存知己・天涯若比鄰"
       }), v("div", {
         className: "relative lg:pr-14",
