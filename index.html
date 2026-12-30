@@ -41,9 +41,6 @@ main{max-width:64rem;margin:0 auto;padding:0 1rem 4rem}
 @media(min-width:1024px){.verse{display:block}}
 .search{margin-top:1.25rem;display:grid;gap:.75rem}
 .search .row{display:flex;gap:.5rem}
-.search .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-.search .filters select{width:100%;min-width:0}
-@media(max-width:639px){.search .filters select{padding:.5rem .375rem;font-size:.9375rem}}
 input,select{min-height:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:.5rem .75rem;font-size:1rem}
 .search input[type=search]{flex:1;min-width:0}
 .btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:var(--radius);padding:.5rem 1rem;font-size:1rem;font-weight:500;cursor:pointer;min-height:2.5rem;white-space:nowrap}
@@ -60,12 +57,6 @@ input,select{min-height:2.5rem;border:1px solid var(--border);border-radius:var(
 .results-head .count{color:var(--dim);font-size:.875rem}
 .results-list{padding:0 1rem}
 .results-foot{border-top:1px solid var(--border);padding:.75rem 1rem;color:var(--dim);font-size:.875rem;margin:0}
-.cond{border:1px solid var(--border);background:color-mix(in srgb,var(--surface2) 70%,transparent);border-radius:var(--radius);padding:1rem;margin-top:1rem}
-.cond .condtitle{color:var(--gold);font-weight:700;letter-spacing:.3em;font-size:.875rem;margin:0}
-.sbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
-.sbtn{border:1px solid var(--border);background:none;color:var(--text);border-radius:var(--radius);padding:.5rem .75rem;cursor:pointer;min-height:2.25rem;font-size:1rem}
-.sbtn.active{border-color:var(--accent);background:var(--surface);font-weight:500}
-.sbtn small{color:var(--dim);font-size:.75rem;margin-left:.375rem}
 h2.title{font-size:1.5rem;font-weight:900;margin:1.5rem 0 .25rem}
 .sub{color:var(--dim);font-size:.92rem;line-height:1.7}
 .rowitem{display:flex;gap:.25rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--border)}
@@ -211,7 +202,7 @@ function toggleFavPoet(name){ var f = loadFavs(); var i = f.poets.indexOf(name);
 function heartPoem(id){ var on = isFavPoem(id); return '<button class="heart' + (on ? " on" : "") + '" aria-label="' + (on ? "移除最愛" : "加入我的最愛") + '" onclick="toggleFavPoem(' + id + ')">' + (on ? "♥" : "♡") + "</button>"; }
 function heartPoet(name){ var on = isFavPoet(name); return '<button class="heart' + (on ? " on" : "") + '" aria-label="' + (on ? "移除最愛詩人" : "加入最愛詩人") + '" onclick="toggleFavPoet(\'' + esc(name).replace(/'/g, "\\'") + '\')">' + (on ? "♥" : "♡") + "</button>"; }
 
-var state = { keyword: "", dynasty: "", genre: "", gender: "", poetDynasty: "", genreSel: "", strokeSel: undefined, strokeVisible: true, fontScale: 1 };
+var state = { keyword: "", poetDynasty: "", genreSel: "", strokeSel: undefined, fontScale: 1 };
 function go(hash){ location.hash = hash; }
 function poemRow(p){
   var tags = "";
@@ -240,43 +231,25 @@ function navHtml(active){
   });
   return html + '<span class="brand">POETRY COOL</span>';
 }
-/* 種類下拉順序與 Muse 版一致（server/src/poetry.ts 的 GENRES）；
-   只列實際有收錄的種類，自訂種類排在後面。 */
-var GENRE_ORDER = ["五言絕句","七言絕句","六言絕句","五言律詩","七言律詩","五言排律","七言排律","四言古詩","五言古詩","六言古詩","七言古詩","雜言古詩","樂府","歌行","楚辭","現代詩"];
-function genreOrderOf(g){ var i = GENRE_ORDER.indexOf(g.replace(/（.*）$/, "")); return i === -1 ? GENRE_ORDER.length : i; }
 function viewHome(){
-  /* 首頁與 Muse 版同一套：水墨面板內標題＋搜尋列＋朝代／種類／性別下拉，
+  /* 首頁與 Muse 版同一套：水墨面板內標題＋一條搜尋列，
      關鍵字空白分隔多個詞、全部符合才列出；下方最新更新／查詢結果面板。 */
-  var searching = state.keyword || state.dynasty || state.genre || state.gender;
+  var searching = state.keyword;
   var terms = state.keyword.split(/\s+/).filter(Boolean);
   var list = POEMS.filter(function(p){
     var poet = poetByName[p.poet];
     var haystack = [p.title, p.poet, p.genre, p.dynasty, p.original, p.translation, p.note, poet ? poet.note : ""].join("\n");
-    return terms.every(function(t){ return match(haystack, t); }) &&
-      (!state.dynasty || p.dynasty === state.dynasty) &&
-      (!state.genre || p.genre === state.genre) &&
-      (!state.gender || p.gender === state.gender);
+    return terms.every(function(t){ return match(haystack, t); });
   });
   var total = list.length;
   if (searching) list.sort(byStroke); else list = list.slice(0, 10);
-  var genres = [];
-  POEMS.forEach(function(p){ if (p.genre && genres.indexOf(p.genre) === -1) genres.push(p.genre); });
-  genres.sort(function(a, b){ var d = genreOrderOf(a) - genreOrderOf(b); return d !== 0 ? d : a.localeCompare(b, "zh-Hant"); });
   var html = '<section class="hero"><div class="verse serif">海內存知己・天涯若比鄰</div><div class="hero-inner">' +
     '<h1 class="serif">古詩今詩，<span class="accent">一查便知</span></h1>' +
     '<p>依詩名、詩人、種類、朝代查詢，原文與白話譯文並排對照，生僻字附注音。</p>';
   html += '<form class="search" onsubmit="return doSearch(event)"><div class="row">' +
     '<input type="search" id="kw" placeholder="詩名、詩人或詩句關鍵字，如：明月、李白" value="' + esc(state.keyword) + '" aria-label="關鍵字搜尋">' +
     '<button class="btn" type="submit">搜尋</button>' +
-    (searching ? '<button class="ghost-ink" type="button" onclick="clearSearch()">清除查詢</button>' : "") + "</div>" +
-    '<div class="filters"><select id="f-dynasty" aria-label="朝代"><option value="">全部朝代</option>' +
-    DYNASTIES.map(function(d){ return '<option' + (state.dynasty === d ? " selected" : "") + ' value="' + d + '">' + d + "</option>"; }).join("") + "</select>" +
-    '<select id="f-genre" aria-label="種類"><option value="">全部種類</option>' +
-    genres.map(function(g){ return '<option' + (state.genre === g ? " selected" : "") + ' value="' + esc(g) + '">' + esc(g) + "</option>"; }).join("") + "</select>" +
-    '<select id="f-gender" aria-label="性別"><option value="">全部性別</option>' +
-    '<option value="male"' + (state.gender === "male" ? " selected" : "") + ">男詩人</option>" +
-    '<option value="female"' + (state.gender === "female" ? " selected" : "") + ">女詩人</option>" +
-    '<option value="unknown"' + (state.gender === "unknown" ? " selected" : "") + ">性別不詳</option></select></div></form>";
+    (searching ? '<button class="ghost-ink" type="button" onclick="clearSearch()">清除查詢</button>' : "") + "</div></form>";
   html += "</div></section>";
   html += '<section class="panel results" aria-label="' + (searching ? "查詢結果" : "最新更新") + '">' +
     '<div class="results-head"><h2 class="serif">' + (searching ? "查詢結果" : "最新更新") + '</h2>' +
@@ -291,13 +264,10 @@ function viewHome(){
 function doSearch(e){
   e.preventDefault();
   state.keyword = document.getElementById("kw").value.trim();
-  state.dynasty = document.getElementById("f-dynasty").value;
-  state.genre = document.getElementById("f-genre").value;
-  state.gender = document.getElementById("f-gender").value;
   render();
   return false;
 }
-function clearSearch(){ state.keyword = ""; state.dynasty = ""; state.genre = ""; state.gender = ""; render(); }
+function clearSearch(){ state.keyword = ""; render(); }
 function viewStrokes(){
   /* 筆畫檢索與 Muse 版同一套：依詩名第一個字的筆畫數分組，未知排最後。 */
   var groups = {};
@@ -313,21 +283,17 @@ function viewStrokes(){
     : state.strokeSel === null ? "unknown" : String(state.strokeSel);
   if (!groups[activeKey]) activeKey = keys[0];
   var active = groups[activeKey].slice().sort(byStroke);
-  var html = '<div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem">' +
-    '<h2 class="title serif" style="margin:0">首字筆畫檢索</h2>' +
-    '<button class="ghost" aria-expanded="' + state.strokeVisible + '" onclick="state.strokeVisible=!state.strokeVisible;render()">' +
-    (state.strokeVisible ? "隱藏筆畫表" : "顯示筆畫表") + "</button></div>" +
-    '<p class="sub" style="margin-top:.25rem">依詩名第一個字的筆畫數找詩，例如《靜夜思》首字「靜」16 畫。</p>';
-  if (state.strokeVisible) {
-    html += '<div class="cond"><p class="condtitle serif">選擇筆畫</p><div class="sbtns">' +
-      keys.map(function(k){
-        var label = k === "unknown" ? "未知筆畫" : k + " 畫";
-        var sel = k === "unknown" ? "null" : k;
-        return '<button class="sbtn' + (k === activeKey ? " active" : "") + '" aria-pressed="' + (k === activeKey) +
-          '" onclick="state.strokeSel=' + sel + ';render()">' + label +
-          "<small>" + groups[k].length + " 首</small></button>";
-      }).join("") + "</div></div>";
-  }
+  /* 上方藥丸選擇、下方結果面板，與詩人列表／種類同一套版面；筆畫表常駐顯示。 */
+  var html = '<h2 class="title serif">首字筆畫檢索</h2>' +
+    '<p class="sub">依詩名第一個字的筆畫數找詩，例如《靜夜思》首字「靜」16 畫。</p>';
+  html += '<div class="chips">' +
+    keys.map(function(k){
+      var label = k === "unknown" ? "未知筆畫" : k + " 畫";
+      var sel = k === "unknown" ? "null" : k;
+      return '<button class="chip' + (k === activeKey ? " active" : "") + '" aria-pressed="' + (k === activeKey) +
+        '" onclick="state.strokeSel=' + sel + ';render()">' + label +
+        " <small>" + groups[k].length + " 首</small></button>";
+    }).join("") + "</div>";
   html += '<section class="panel results"><div class="results-head"><h2 class="serif">' +
     (activeKey === "unknown" ? "未知筆畫" : "首字 " + activeKey + " 畫") + '</h2>' +
     '<span class="count">共 ' + active.length + ' 首</span></div>' +
@@ -342,10 +308,13 @@ function viewPoets(){
   var html = '<h2 class="title serif">詩人列表</h2><p class="sub">先選朝代，再看該朝代的詩人；點愛心可加入我的最愛。</p><div class="chips">';
   keys.forEach(function(d){
     var poems = groups[d].reduce(function(n, p){ return n + p.poemCount; }, 0);
-    html += '<button class="chip' + (state.poetDynasty === d ? " active" : "") + '" onclick="state.poetDynasty=\'' + esc(d) + '\';render()">' + esc(d) + " <small>" + groups[d].length + " 位・" + poems + " 首</small></button>";
+    html += '<button class="chip' + (state.poetDynasty === d ? " active" : "") + '" aria-pressed="' + (state.poetDynasty === d) + '" onclick="state.poetDynasty=\'' + esc(d) + '\';render()">' + esc(d) + " <small>" + groups[d].length + " 位・" + poems + " 首</small></button>";
   });
-  html += '</div><div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">' + esc(state.poetDynasty) + "詩人</h2>" +
-    (groups[state.poetDynasty] || []).map(poetRow).join("") + "</div>";
+  var visiblePoets = groups[state.poetDynasty] || [];
+  var visiblePoems = visiblePoets.reduce(function(n, p){ return n + p.poemCount; }, 0);
+  html += '</div><section class="panel results"><div class="results-head"><h2 class="serif">' + esc(state.poetDynasty) + '詩人</h2>' +
+    '<span class="count">共 ' + visiblePoets.length + " 位 · 收錄 " + visiblePoems + ' 首</span></div>' +
+    '<div class="results-list">' + visiblePoets.map(poetRow).join("") + "</div></section>";
   return html;
 }
 function viewPoet(name){
@@ -356,8 +325,9 @@ function viewPoet(name){
   html += '<div class="detail-head"><h1 class="serif">' + esc(name) + " " + heartPoet(name) + "</h1>" +
     '<p class="sub">' + esc((poet && poet.dynasty) || "未分類") + "・" + genderLabel(poet ? poet.gender : "unknown") + "・收錄 " + mine.length + " 首</p></div>";
   if (poet && poet.note) html += '<div class="note"><h3 class="serif">詩人背景</h3>' + esc(poet.note) + "</div>";
-  html += '<div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">作品　共 ' + mine.length + " 首</h2>" +
-    mine.map(poemRow).join("") + "</div>";
+  html += '<section class="panel results"><div class="results-head"><h2 class="serif">作品</h2>' +
+    '<span class="count">共 ' + mine.length + ' 首</span></div>' +
+    '<div class="results-list">' + mine.map(poemRow).join("") + "</div></section>";
   return html;
 }
 function viewGenres(){
@@ -365,12 +335,14 @@ function viewGenres(){
   POEMS.forEach(function(p){ var g = p.genre || "未分類"; (groups[g] = groups[g] || []).push(p); });
   var keys = Object.keys(groups).sort(function(a, b){ return groups[b].length - groups[a].length; });
   if (!state.genreSel || !groups[state.genreSel]) state.genreSel = keys[0] || "";
-  var html = '<h2 class="title serif">種類</h2><p class="sub">依種類瀏覽：五言絕句、七言律詩、樂府、現代詩…</p><div class="chips">';
+  var html = '<h2 class="title serif">依種類瀏覽</h2><p class="sub">五言絕句、七言律詩、現代詩……先選種類，再看該種類的作品。</p><div class="chips">';
   keys.forEach(function(g){
-    html += '<button class="chip' + (state.genreSel === g ? " active" : "") + '" onclick="state.genreSel=\'' + esc(g) + '\';render()">' + esc(g) + " <small>" + groups[g].length + " 首</small></button>";
+    html += '<button class="chip' + (state.genreSel === g ? " active" : "") + '" aria-pressed="' + (state.genreSel === g) + '" onclick="state.genreSel=\'' + esc(g) + '\';render()">' + esc(g) + " <small>" + groups[g].length + " 首</small></button>";
   });
-  html += '</div><div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">' + esc(state.genreSel) + "　共 " + (groups[state.genreSel] || []).length + " 首</h2>" +
-    (groups[state.genreSel] || []).slice().sort(byStroke).map(poemRow).join("") + "</div>";
+  var visiblePoems = (groups[state.genreSel] || []).slice().sort(byStroke);
+  html += '</div><section class="panel results"><div class="results-head"><h2 class="serif">' + esc(state.genreSel) + '</h2>' +
+    '<span class="count">共 ' + visiblePoems.length + ' 首</span></div>' +
+    '<div class="results-list">' + visiblePoems.map(poemRow).join("") + "</div></section>";
   return html;
 }
 function viewFavorites(){
@@ -378,10 +350,12 @@ function viewFavorites(){
   var poems = favs.poems.map(function(id){ return poemById[id]; }).filter(Boolean);
   var poets = favs.poets.map(function(n){ return poetByName[n]; }).filter(Boolean);
   var html = '<h2 class="title serif">我的最愛</h2><p class="sub">最愛清單只存在這台裝置的瀏覽器，換裝置或清除瀏覽器資料不會保留。</p>';
-  html += '<div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">最愛詩詞　' + poems.length + " 首</h2>" +
-    (poems.length ? poems.map(poemRow).join("") : '<div class="empty">還沒有收藏的詩，看到喜歡的點愛心加入。</div>') + "</div>";
-  html += '<div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">最愛詩人　' + poets.length + " 位</h2>" +
-    (poets.length ? poets.map(poetRow).join("") : '<div class="empty">還沒有收藏的詩人。</div>') + "</div>";
+  html += '<section class="panel results"><div class="results-head"><h2 class="serif">最愛詩詞</h2>' +
+    '<span class="count">共 ' + poems.length + ' 首</span></div>' +
+    (poems.length ? '<div class="results-list">' + poems.map(poemRow).join("") + "</div>" : '<div class="empty">還沒有收藏的詩，看到喜歡的點愛心加入。</div>') + "</section>";
+  html += '<section class="panel results"><div class="results-head"><h2 class="serif">最愛詩人</h2>' +
+    '<span class="count">共 ' + poets.length + ' 位</span></div>' +
+    (poets.length ? '<div class="results-list">' + poets.map(poetRow).join("") + "</div>" : '<div class="empty">還沒有收藏的詩人。</div>') + "</section>";
   return html;
 }
 /* 關於本站：內容與 Muse 版 AboutPage（App.tsx）保持一致，改一邊記得同步另一邊，
