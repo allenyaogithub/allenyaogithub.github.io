@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>詩詞酷 Poetry Cool</title>
-<meta name="description" content="古詩今詩搜尋：詩人列表、種類檢索、原文與白話譯文對照、生僻字注音。">
+<meta name="description" content="古詩今詩搜尋：詩人列表、筆畫檢索、種類瀏覽、原文與白話譯文對照、生僻字注音。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VW3GRPMZND"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VW3GRPMZND');</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2156614958178464" crossorigin="anonymous"></script>
 <style>
-:root{--bg:#f3eee1;--surface:#fbf8ef;--surface2:#ece4d0;--text:#22302a;--dim:#6d7a6e;--border:#d8cdb2;--accent:#b23a26;--onaccent:#fdf6e9;--gold:#9a7b2d;--ink:#1c2b24;--inktext:#ece3cb;--inkdim:#b9c4b2;--ruby:#b23a26;--inkruby:#f59b78;--radius:12px}
+:root{--bg:#f3eee1;--surface:#fbf8ef;--surface2:#ece4d0;--text:#22302a;--dim:#6d7a6e;--border:#d8cdb2;--accent:#b23a26;--onaccent:#fdf6e9;--gold:#9a7b2d;--ink:#1c2b24;--inktext:#ece3cb;--inkdim:#b9c4b2;--inkaccent:#e88a6d;--inkgold:#d9b96a;--ruby:#b23a26;--inkruby:#f59b78;--radius:12px}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1a16;--surface:#182620;--surface2:#1f3129;--text:#ece3cb;--dim:#93a89b;--border:#2c4238;--accent:#d1543a;--gold:#c9a45c;--ink:#0b130f;--ruby:#e88a6d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -20,37 +20,63 @@ a{color:inherit}
 .serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
 nav{max-width:64rem;margin:0 auto;display:flex;align-items:center;gap:.25rem;padding:.5rem .75rem;overflow-x:auto}
+.logo{display:none}
+.brand{display:none}
+@media(min-width:640px){.logo{display:block}}
+@media(min-width:1280px){.brand{display:block}}
 .logo{font-weight:900;font-size:1.125rem;margin-right:.25rem;white-space:nowrap}
 .logo b{color:var(--accent)}
-nav button{border:0;background:none;color:var(--dim);padding:.4rem .7rem;border-radius:999px;font-size:.9rem;white-space:nowrap;cursor:pointer;min-height:2.25rem}
+nav button{border:0;background:none;color:var(--dim);padding:.375rem .625rem;border-radius:999px;font-size:.875rem;white-space:nowrap;cursor:pointer;min-height:2.25rem}
+@media(min-width:640px){nav button{padding:.375rem .75rem}}
 nav button.active{background:var(--accent);color:var(--onaccent);font-weight:600}
 .brand{margin-left:auto;color:var(--gold);letter-spacing:.3em;font-size:.72rem;white-space:nowrap;padding-left:1rem}
 main{max-width:64rem;margin:0 auto;padding:0 1rem 4rem}
-.hero{margin-top:1.25rem;border-radius:var(--radius);color:var(--inktext);padding:2rem 1.5rem;position:relative;overflow:hidden;background-image:linear-gradient(100deg,rgba(20,34,28,.92) 30%,rgba(20,34,28,.62) 62%,rgba(20,34,28,.28)),url("hero.webp?v=dafd0d8d");background-size:cover;background-position:center right;}
-.hero h1{margin:0;font-size:2rem;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-.hero p{margin:.6rem 0 0;color:rgba(236,227,203,.92);text-shadow:0 1px 8px rgba(0,0,0,.6);line-height:1.7}
-.verse{position:absolute;right:1.25rem;top:1.25rem;writing-mode:vertical-rl;letter-spacing:.35em;color:#d9b96a;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.65)}
-.search{margin-top:1rem;display:grid;gap:.6rem}
-.search .row{display:flex;gap:.6rem;flex-wrap:wrap}
-input,select{min-height:2.5rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--text);padding:.45rem .7rem;font-size:1rem}
-.search input[type=search]{flex:1;min-width:12rem}
-.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:.6rem;padding:.5rem 1.1rem;font-size:.95rem;cursor:pointer;min-height:2.5rem}
-.ghost{background:none;border:1px solid var(--border);color:var(--text);border-radius:.6rem;padding:.45rem .9rem;cursor:pointer;min-height:2.25rem;font-size:.9rem}
+.hero{margin-top:1.5rem;border:1px solid var(--ink);border-radius:calc(var(--radius)*1.5);color:var(--inktext);padding:1.5rem 1.25rem;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(28,43,36,.25);background-image:linear-gradient(90deg,rgba(28,43,36,.88),rgba(28,43,36,.62) 55%,rgba(28,43,36,.28)),url("hero.webp?v=dafd0d8d");background-size:cover;background-position:72% center;}
+@media(min-width:640px){.hero{padding:1.5rem 1.75rem}}
+@media(min-width:1024px){.hero-inner{padding-right:3.5rem}}
+.hero h1{margin:0;font-size:1.875rem;line-height:1.25;font-weight:900;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero h1 .accent{color:var(--inkaccent)}
+.hero p{margin:.5rem 0 0;max-width:36rem;font-size:.875rem;color:rgba(236,227,203,.85);text-shadow:0 1px 8px rgba(0,0,0,.55);line-height:1.625}
+.verse{display:none;position:absolute;right:1.25rem;top:1.25rem;writing-mode:vertical-rl;letter-spacing:.16em;font-size:.875rem;color:var(--inkgold);font-weight:700;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.6)}
+@media(min-width:1024px){.verse{display:block}}
+.search{margin-top:1.25rem;display:grid;gap:.75rem}
+.search .row{display:flex;gap:.5rem}
+.search .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.search .filters select{width:100%;min-width:0}
+@media(max-width:639px){.search .filters select{padding:.5rem .375rem;font-size:.9375rem}}
+input,select{min-height:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);padding:.5rem .75rem;font-size:1rem}
+.search input[type=search]{flex:1;min-width:0}
+.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:var(--radius);padding:.5rem 1rem;font-size:1rem;font-weight:500;cursor:pointer;min-height:2.5rem;white-space:nowrap}
+.ghost{background:none;border:1px solid var(--border);color:var(--text);border-radius:var(--radius);padding:.5rem .75rem;cursor:pointer;min-height:2.25rem;font-size:.875rem}
+.ghost-ink{background:rgba(236,227,203,.1);border:1px solid rgba(236,227,203,.4);color:var(--inktext);border-radius:var(--radius);padding:.5rem .75rem;cursor:pointer;min-height:2.25rem;font-size:.875rem;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:.4rem .9rem;cursor:pointer;min-height:2.25rem;font-size:.92rem}
 .chip.active{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:600}
 .chip small{opacity:.75}
 .panel{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:1rem 1.1rem;margin-top:1rem}
+.panel.results{padding:0;overflow:hidden;margin-top:1.5rem}
+.results-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--surface2) 50%,transparent);padding:.75rem 1rem}
+.results-head h2{margin:0;font-size:1.25rem;font-weight:700}
+.results-head .count{color:var(--dim);font-size:.875rem}
+.results-list{padding:0 1rem}
+.results-foot{border-top:1px solid var(--border);padding:.75rem 1rem;color:var(--dim);font-size:.875rem;margin:0}
+.cond{border:1px solid var(--border);background:color-mix(in srgb,var(--surface2) 70%,transparent);border-radius:var(--radius);padding:1rem;margin-top:1rem}
+.cond .condtitle{color:var(--gold);font-weight:700;letter-spacing:.3em;font-size:.875rem;margin:0}
+.sbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.sbtn{border:1px solid var(--border);background:none;color:var(--text);border-radius:var(--radius);padding:.5rem .75rem;cursor:pointer;min-height:2.25rem;font-size:1rem}
+.sbtn.active{border-color:var(--accent);background:var(--surface);font-weight:500}
+.sbtn small{color:var(--dim);font-size:.75rem;margin-left:.375rem}
 h2.title{font-size:1.5rem;font-weight:900;margin:1.5rem 0 .25rem}
 .sub{color:var(--dim);font-size:.92rem;line-height:1.7}
-.rowitem{display:flex;gap:.75rem;align-items:flex-start;padding:.85rem .25rem;border-bottom:1px solid var(--border)}
+.rowitem{display:flex;gap:.25rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--border)}
 .rowitem:last-child{border-bottom:0}
 .rowitem .grow{flex:1;min-width:0}
-.poemtitle{font-weight:700;font-size:1.08rem;cursor:pointer}
+.poemtitle{font-weight:700;font-size:1.125rem;cursor:pointer}
 .poemtitle:hover{color:var(--accent)}
-.meta{color:var(--dim);font-size:.88rem;margin-top:.15rem}
-.excerpt{color:var(--dim);margin-top:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.05rem .55rem;font-size:.78rem;color:var(--dim);margin:.35rem .3rem 0 0}
+.meta{color:var(--dim);font-size:.875rem}
+.excerpt{color:var(--dim);font-size:.875rem;margin-top:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:.125rem .5rem;font-size:.75rem;line-height:1.35;color:var(--dim);margin:.375rem .375rem 0 0}
+.tag.gold{color:var(--gold);border-color:var(--gold)}
 .heart{background:none;border:0;cursor:pointer;font-size:1.25rem;line-height:1;color:var(--dim);padding:.35rem}
 .heart.on{color:var(--accent)}
 .detail-head{text-align:center;margin-top:1.5rem}
@@ -105,7 +131,7 @@ function initData(chunks){
     if (c.poems) POEMS = POEMS.concat(c.poems);
     if (c.poets) POETS = POETS.concat(c.poets);
   });
-  /* 最近更新在前（首頁用）；資料檔內是 id 順序，組裝後依更新時間重排。 */
+  /* 最新更新在前（首頁用）；資料檔內是 id 順序，組裝後依更新時間重排。 */
   POEMS.sort(function(a, b){
     return a.updatedAt < b.updatedAt ? 1 : a.updatedAt > b.updatedAt ? -1 : b.id - a.id;
   });
@@ -149,7 +175,7 @@ function loadData(){
     document.head.appendChild(s);
   });
 }
-var DYNASTIES = ["先秦","兩漢","魏晉","南北朝","隋代","唐代","五代","宋代","金朝","元代","明代","清代","現代","近代"];
+var DYNASTIES = ["先秦","兩漢","魏晉","南北朝","隋代","唐代","五代","宋代","金朝","元代","明代","清代","近代","現代"];
 function dynastyOrder(d){ var i = DYNASTIES.indexOf(d); return i === -1 ? DYNASTIES.length : i; }
 function genderLabel(g){ return g === "male" ? "男詩人" : g === "female" ? "女詩人" : "性別不詳"; }
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -185,16 +211,16 @@ function toggleFavPoet(name){ var f = loadFavs(); var i = f.poets.indexOf(name);
 function heartPoem(id){ var on = isFavPoem(id); return '<button class="heart' + (on ? " on" : "") + '" aria-label="' + (on ? "移除最愛" : "加入我的最愛") + '" onclick="toggleFavPoem(' + id + ')">' + (on ? "♥" : "♡") + "</button>"; }
 function heartPoet(name){ var on = isFavPoet(name); return '<button class="heart' + (on ? " on" : "") + '" aria-label="' + (on ? "移除最愛詩人" : "加入最愛詩人") + '" onclick="toggleFavPoet(\'' + esc(name).replace(/'/g, "\\'") + '\')">' + (on ? "♥" : "♡") + "</button>"; }
 
-var state = { keyword: "", dynasty: "", genre: "", gender: "", poetDynasty: "", genreSel: "", fontScale: 1 };
+var state = { keyword: "", dynasty: "", genre: "", gender: "", poetDynasty: "", genreSel: "", strokeSel: undefined, strokeVisible: true, fontScale: 1 };
 function go(hash){ location.hash = hash; }
 function poemRow(p){
   var tags = "";
   if (p.genre) tags += '<span class="tag">' + esc(p.genre) + "</span>";
-  tags += '<span class="tag">' + (p.translationSource === "manual" ? "自行維護譯文" : p.translationSource === "ai" ? "AI 譯文" : "尚無譯文") + "</span>";
+  tags += '<span class="tag' + (p.translationSource === "none" ? "" : " gold") + '">' + (p.translationSource === "manual" ? "自行維護譯文" : p.translationSource === "ai" ? "AI 譯文" : "尚無譯文") + "</span>";
   return '<div class="rowitem"><div class="grow">' +
     '<span class="poemtitle serif" onclick="go(\'#/poem/' + p.id + '\')">' + esc(p.title) + "</span>" +
-    '<span class="meta">　' + esc(p.dynasty || "未分類") + "・" + esc(p.poet) + "</span>" +
-    '<div class="excerpt">' + esc(excerpt(p)) + "</div><div>" + tags + "</div></div>" +
+    '<span class="meta">　' + esc(p.dynasty || "未分類") + " · " + esc(p.poet) + "</span>" +
+    '<div class="excerpt serif">' + esc(excerpt(p)) + "</div><div>" + tags + "</div></div>" +
     heartPoem(p.id) + "</div>";
 }
 function poetRow(p){
@@ -206,7 +232,7 @@ function poetRow(p){
     heartPoet(p.name) + "</div>";
 }
 function navHtml(active){
-  var tabs = [["home","首頁搜尋","#/"],["poets","詩人列表","#/poets"],["genres","種類","#/genres"],["favorites","我的最愛","#/favorites"]];
+  var tabs = [["home","首頁搜尋","#/"],["poets","詩人列表","#/poets"],["strokes","筆畫檢索","#/strokes"],["genres","種類","#/genres"],["favorites","我的最愛","#/favorites"]];
   var favCount = loadFavs().poems.length + loadFavs().poets.length;
   var html = '<span class="logo serif">詩詞<b>酷</b></span>';
   tabs.forEach(function(t){
@@ -214,34 +240,52 @@ function navHtml(active){
   });
   return html + '<span class="brand">POETRY COOL</span>';
 }
+/* 種類下拉順序與 Muse 版一致（server/src/poetry.ts 的 GENRES）；
+   只列實際有收錄的種類，自訂種類排在後面。 */
+var GENRE_ORDER = ["五言絕句","七言絕句","六言絕句","五言律詩","七言律詩","五言排律","七言排律","四言古詩","五言古詩","六言古詩","七言古詩","雜言古詩","樂府","歌行","楚辭","現代詩"];
+function genreOrderOf(g){ var i = GENRE_ORDER.indexOf(g.replace(/（.*）$/, "")); return i === -1 ? GENRE_ORDER.length : i; }
 function viewHome(){
+  /* 首頁與 Muse 版同一套：水墨面板內標題＋搜尋列＋朝代／種類／性別下拉，
+     關鍵字空白分隔多個詞、全部符合才列出；下方最新更新／查詢結果面板。 */
   var searching = state.keyword || state.dynasty || state.genre || state.gender;
+  var terms = state.keyword.split(/\s+/).filter(Boolean);
   var list = POEMS.filter(function(p){
-    return match(p.title + p.poet + p.genre + p.original, state.keyword) &&
+    var poet = poetByName[p.poet];
+    var haystack = [p.title, p.poet, p.genre, p.dynasty, p.original, p.translation, p.note, poet ? poet.note : ""].join("\n");
+    return terms.every(function(t){ return match(haystack, t); }) &&
       (!state.dynasty || p.dynasty === state.dynasty) &&
       (!state.genre || p.genre === state.genre) &&
       (!state.gender || p.gender === state.gender);
   });
+  var total = list.length;
   if (searching) list.sort(byStroke); else list = list.slice(0, 10);
   var genres = [];
   POEMS.forEach(function(p){ if (p.genre && genres.indexOf(p.genre) === -1) genres.push(p.genre); });
-  genres.sort();
-  var html = '<section class="hero"><div class="verse serif">海內存知己，天涯若比鄰</div>' +
-    '<h1 class="serif">詩詞酷</h1><p>古詩今詩搜尋：輸入詩名、詩人、種類或原文片段，<br>原文與白話譯文並排對照，生僻字附注音。</p></section>';
+  genres.sort(function(a, b){ var d = genreOrderOf(a) - genreOrderOf(b); return d !== 0 ? d : a.localeCompare(b, "zh-Hant"); });
+  var html = '<section class="hero"><div class="verse serif">海內存知己・天涯若比鄰</div><div class="hero-inner">' +
+    '<h1 class="serif">古詩今詩，<span class="accent">一查便知</span></h1>' +
+    '<p>依詩名、詩人、種類、朝代查詢，原文與白話譯文並排對照，生僻字附注音。</p>';
   html += '<form class="search" onsubmit="return doSearch(event)"><div class="row">' +
-    '<input type="search" id="kw" placeholder="關鍵字：詩名、詩人、種類或原文" value="' + esc(state.keyword) + '" aria-label="關鍵字">' +
+    '<input type="search" id="kw" placeholder="詩名、詩人或詩句關鍵字，如：明月、李白" value="' + esc(state.keyword) + '" aria-label="關鍵字搜尋">' +
     '<button class="btn" type="submit">搜尋</button>' +
-    (searching ? '<button class="ghost" type="button" onclick="clearSearch()">清除</button>' : "") + "</div>" +
-    '<div class="row"><select id="f-dynasty" aria-label="朝代"><option value="">全部朝代</option>' +
+    (searching ? '<button class="ghost-ink" type="button" onclick="clearSearch()">清除查詢</button>' : "") + "</div>" +
+    '<div class="filters"><select id="f-dynasty" aria-label="朝代"><option value="">全部朝代</option>' +
     DYNASTIES.map(function(d){ return '<option' + (state.dynasty === d ? " selected" : "") + ' value="' + d + '">' + d + "</option>"; }).join("") + "</select>" +
     '<select id="f-genre" aria-label="種類"><option value="">全部種類</option>' +
     genres.map(function(g){ return '<option' + (state.genre === g ? " selected" : "") + ' value="' + esc(g) + '">' + esc(g) + "</option>"; }).join("") + "</select>" +
     '<select id="f-gender" aria-label="性別"><option value="">全部性別</option>' +
     '<option value="male"' + (state.gender === "male" ? " selected" : "") + ">男詩人</option>" +
-    '<option value="female"' + (state.gender === "female" ? " selected" : "") + ">女詩人</option></select></div></form>";
-  html += '<div class="panel"><h2 class="title serif" style="margin-top:0;font-size:1.2rem">' +
-    (searching ? "搜尋結果　共 " + list.length + " 首" : "最近更新") + "</h2>" +
-    (list.length ? list.map(poemRow).join("") : '<div class="empty">找不到符合的詩，換個關鍵字試試。</div>') + "</div>";
+    '<option value="female"' + (state.gender === "female" ? " selected" : "") + ">女詩人</option>" +
+    '<option value="unknown"' + (state.gender === "unknown" ? " selected" : "") + ">性別不詳</option></select></div></form>";
+  html += "</div></section>";
+  html += '<section class="panel results" aria-label="' + (searching ? "查詢結果" : "最新更新") + '">' +
+    '<div class="results-head"><h2 class="serif">' + (searching ? "查詢結果" : "最新更新") + '</h2>' +
+    '<span class="count">' + (searching ? "共 " + total + " 首" : "共 " + total + " 首，顯示最新更新的 " + list.length + " 首") + "</span></div>" +
+    (list.length
+      ? '<div class="results-list">' + list.map(poemRow).join("") + "</div>"
+      : '<div class="empty">' + (searching ? "查不到符合的詩，換個關鍵字或放寬條件試試。" : "目前還沒有詩。") + "</div>") +
+    (!searching && total > 10 ? '<p class="results-foot">可用上方搜尋，或詩人列表、筆畫檢索、種類瀏覽找其他作品。</p>' : "") +
+    "</section>";
   return html;
 }
 function doSearch(e){
@@ -254,6 +298,42 @@ function doSearch(e){
   return false;
 }
 function clearSearch(){ state.keyword = ""; state.dynasty = ""; state.genre = ""; state.gender = ""; render(); }
+function viewStrokes(){
+  /* 筆畫檢索與 Muse 版同一套：依詩名第一個字的筆畫數分組，未知排最後。 */
+  var groups = {};
+  POEMS.forEach(function(p){
+    var key = p.titleStrokes == null ? "unknown" : String(p.titleStrokes);
+    (groups[key] = groups[key] || []).push(p);
+  });
+  var keys = Object.keys(groups).sort(function(a, b){
+    return (a === "unknown" ? 999 : Number(a)) - (b === "unknown" ? 999 : Number(b));
+  });
+  if (!keys.length) return '<h2 class="title serif">首字筆畫檢索</h2><div class="panel"><div class="empty">目前還沒有詩。</div></div>';
+  var activeKey = state.strokeSel === undefined ? keys[0]
+    : state.strokeSel === null ? "unknown" : String(state.strokeSel);
+  if (!groups[activeKey]) activeKey = keys[0];
+  var active = groups[activeKey].slice().sort(byStroke);
+  var html = '<div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem">' +
+    '<h2 class="title serif" style="margin:0">首字筆畫檢索</h2>' +
+    '<button class="ghost" aria-expanded="' + state.strokeVisible + '" onclick="state.strokeVisible=!state.strokeVisible;render()">' +
+    (state.strokeVisible ? "隱藏筆畫表" : "顯示筆畫表") + "</button></div>" +
+    '<p class="sub" style="margin-top:.25rem">依詩名第一個字的筆畫數找詩，例如《靜夜思》首字「靜」16 畫。</p>';
+  if (state.strokeVisible) {
+    html += '<div class="cond"><p class="condtitle serif">選擇筆畫</p><div class="sbtns">' +
+      keys.map(function(k){
+        var label = k === "unknown" ? "未知筆畫" : k + " 畫";
+        var sel = k === "unknown" ? "null" : k;
+        return '<button class="sbtn' + (k === activeKey ? " active" : "") + '" aria-pressed="' + (k === activeKey) +
+          '" onclick="state.strokeSel=' + sel + ';render()">' + label +
+          "<small>" + groups[k].length + " 首</small></button>";
+      }).join("") + "</div></div>";
+  }
+  html += '<section class="panel results"><div class="results-head"><h2 class="serif">' +
+    (activeKey === "unknown" ? "未知筆畫" : "首字 " + activeKey + " 畫") + '</h2>' +
+    '<span class="count">共 ' + active.length + ' 首</span></div>' +
+    '<div class="results-list">' + active.map(poemRow).join("") + "</div></section>";
+  return html;
+}
 function viewPoets(){
   var groups = {};
   POETS.forEach(function(p){ var d = p.dynasty || "未分類"; (groups[d] = groups[d] || []).push(p); });
@@ -399,6 +479,7 @@ function render(){
   var active = "home", html = "", title = "詩詞酷 Poetry Cool";
   if (parts[0] === "poets") { active = "poets"; html = viewPoets(); title = "詩人列表・詩詞酷"; }
   else if (parts[0] === "poet") { var poetName = decodeURIComponent(parts.slice(1).join("/")); active = "poets"; html = viewPoet(poetName); title = poetName + "・詩詞酷"; }
+  else if (parts[0] === "strokes") { active = "strokes"; html = viewStrokes(); title = "筆畫檢索・詩詞酷"; }
   else if (parts[0] === "genres") { active = "genres"; html = viewGenres(); title = "種類・詩詞酷"; }
   else if (parts[0] === "favorites") { active = "favorites"; html = viewFavorites(); title = "我的最愛・詩詞酷"; }
   else if (parts[0] === "about") { active = ""; html = viewAbout(); title = "關於本站・詩詞酷"; }
